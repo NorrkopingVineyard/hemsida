@@ -4,3 +4,13 @@ node_modules/
 .env.*
 !.env.example
 *.log
+
+# Generated Sanity Studio files
+/studio/dist/
+/studio/.sanity/
+/studio/coverage/
+/studio/logs/
+
+# Local configuration and TypeScript cache
+*.local
+*.tsbuildinfo
