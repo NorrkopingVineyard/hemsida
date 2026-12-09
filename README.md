@@ -4,6 +4,14 @@ This repository contains a Sanity CMS in `/studio` and a SvelteKit frontend
 skeleton in `/web`. These are repository directories; deployment URLs are
 undecided. We use OpenSpec for spec-driven development across both applications.
 
+## Project specification
+
+Start with the [master project specification](docs/project-specification.md) for
+the agreed audience, existing baseline, first-release requirements, and deferred
+decisions. It describes the intended website, not a list of shipped features.
+Detailed OpenSpec changes refine individual capabilities; `openspec/specs/`
+records verified current behavior as implementation changes are completed.
+
 ## Setup
 
 Use Node.js 22.20.0 or newer and pnpm 10.28.0, then run:
@@ -152,18 +160,29 @@ this workflow, as recorded in `web/AGENTS.md`.
 
 ## Branches and pull requests
 
-Our default is **one focused OpenSpec change, one feature branch, one PR**:
+Use **a separate branch and PR for each SDD step that changes files**:
 
-1. Explore the idea, then create a feature branch from the latest `main`.
-2. Commit the proposal artifacts and open a draft PR. The owning developer reviews
-   and agrees the plan with their agent before implementation, seeking peer input
-   when needed.
-3. Apply the change on the same branch, pushing implementation commits to that PR.
-   Review the code, test the running app where appropriate, and complete the
-   required verification.
-4. Archive on the feature branch and commit the updated main specs and archive.
-   Complete any needed peer review, then merge so code and specs reach `main`
-   together. Commit throughout the work; Archive is not the first commit point.
+| Step | PR contents | Before the next step |
+| --- | --- | --- |
+| Explore | Captured discovery, if requested; conversation-only exploration needs no PR | Merge any captured work needed by Propose. |
+| Propose | Proposal, requirement deltas, design when needed, and implementation/verification tasks | Agree the plan and merge the proposal PR. |
+| Apply | Implementation, documentation, completed tasks, and verification evidence | Verify the result and merge the Apply PR. |
+| Archive | Sync implemented requirements to current specs and move the completed change into the archive | Merge the Archive PR to close the change. |
+
+Start each step's branch from the latest `main` after its prerequisite PR has
+merged. Do not reuse the previous PR or combine Apply and Archive. The active
+change folder and task progress remain available on `main` between steps.
+
+The agent must commit, push, and open the step's PR before handing work back,
+without waiting for a separate commit/PR request. It must not leave completed work
+uncommitted. Preserve interrupted planning in a draft PR with an explicit account
+of what is unfinished. If publication is blocked, explain the blocker and the local
+state. Opening a PR does not authorize the agent to merge it.
+
+The owning developer reviews the plan with their agent and the implementation
+during Apply, seeking peer input when needed. Commit throughout the work rather
+than waiting until Archive. Changes in scope during a step must remain explicit
+in its artifacts and PR description.
 
 We do not use stacked PRs or a shared feature integration branch. Split larger
 work into small, independently verifiable parts and merge each part individually
