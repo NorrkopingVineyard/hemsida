@@ -19,6 +19,7 @@ rules:
     - Explain material technical decisions, tradeoffs, and cross-application effects when relevant.
   tasks:
     - Include verification appropriate to the requirements and risk of the change.
+    - End the implementation checklist with an explicit verification task covering acceptance scenarios, appropriate checks, OpenSpec validation, and a report of results and gaps.
     - Keep tasks actionable and traceable to the agreed scope.
 
 operations:
@@ -26,6 +27,8 @@ operations:
     guidance:
       - Implement only the agreed change; revise artifacts when requirements change.
       - Run appropriate checks before marking implementation tasks complete.
+      - Always perform verification as the final Apply step without a separate user request. Compare the implementation against the agreed requirements and acceptance scenarios, run checks appropriate to the change, and run pnpm spec:validate from the repository root.
+      - Before reporting Apply complete, report checks passed, anything not checked, and remaining gaps. Keep the final verification task incomplete while required checks or acceptance criteria remain unresolved.
   archive:
     guidance:
       - Verify the implementation against the agreed requirements and report check results before archiving.
