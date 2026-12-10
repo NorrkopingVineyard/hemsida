@@ -26,6 +26,11 @@ installation is needed. Its generated skills are committed in `.agents/skills/`
 for Codex, with relative links in `.claude/skills/` for Claude Code. Restart your
 assistant after checkout if the skills are not discovered.
 
+Before running Studio, create `studio/.env.local` from
+[`studio/.env.example`](studio/.env.example). See the
+[Studio environment configuration](studio/README.md#environment-configuration)
+for the required project/dataset values and deployment settings.
+
 ## Recommended MCPs and connectors
 
 Our recommended integrations are **Figma, Linear, and GitHub**. Each developer
