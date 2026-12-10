@@ -125,16 +125,27 @@ The migration preserves existing nested values, legacy fields, and array keys. I
 
 ## Environment configuration
 
-Run these commands from `/studio` to create your ignored local configuration:
+From `/studio`, copy the empty template to create your ignored local configuration,
+then fill in the required values from the team's configuration:
 
 ```sh
 cp .env.example .env.local
 ```
 
+Alternatively, after signing in to Vercel, pull the configured Development values
+from the `hemsida-web` project into this directory:
+
+```sh
+vercel env pull .env.local --project hemsida-web --scope norrkoeping-vineyard
+```
+
+The example deliberately leaves every field empty. Keep actual values in
+`.env.local` or deployment environment settings; `.env.local` is ignored by Git.
+
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `SANITY_STUDIO_PROJECT_ID` | Yes | Sanity project identifier; the example uses `bk7trcx2`. |
-| `SANITY_STUDIO_DATASET` | Yes | Content dataset; the example uses `production`. |
+| `SANITY_STUDIO_PROJECT_ID` | Yes | Sanity project identifier. |
+| `SANITY_STUDIO_DATASET` | Yes | Content dataset. |
 | `SANITY_STUDIO_APP_ID` | For targeting the existing Sanity Studio deployment | Identifies the deployed Studio application. Optional for local authoring. |
 | `SANITY_STUDIO_PREVIEW_ORIGIN` | No | Website origin used by Presentation; defaults to `http://127.0.0.1:5173`. |
 
