@@ -1,12 +1,13 @@
 import {defineCliConfig} from 'sanity/cli'
+import {dataset, projectId} from './environment'
 
 export default defineCliConfig({
   api: {
-    projectId: 'bk7trcx2',
-    dataset: 'production',
+    projectId,
+    dataset,
   },
   deployment: {
-    appId: 'jcam8bzx61s87vno8g5zoc4i',
+    appId: process.env.SANITY_STUDIO_APP_ID?.trim() || undefined,
     autoUpdates: true,
   },
 })
