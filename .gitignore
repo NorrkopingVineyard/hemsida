@@ -14,3 +14,5 @@ node_modules/
 # Local configuration and TypeScript cache
 *.local
 *.tsbuildinfo
+# Local design exports (e.g. Figma PNGs), not shared through Git
+/design-exports/
