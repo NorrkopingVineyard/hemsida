@@ -6,7 +6,9 @@ Norrköping Vineyard needs a website that helps prospective visitors discover cu
 
 ## What Changes
 
-This proposal captures the agreed direction and identifies follow-up work. It does not declare the planned capabilities implemented or authorize building the entire website as one change. Detailed requirements, designs, and tasks will be developed in focused changes before implementation.
+Deliver `docs/project-specification.md` as the initial master specification of the agreed website, with a clear distinction between existing capabilities, planned first-release requirements, and deferred decisions. Link it from the root README so future changes have a shared starting point.
+
+This foundation is a documentation-only change. Apply writes and verifies the master specification; Archive records delivery of that document, not delivery of the website. `skip_specs: true` prevents proposed website behavior from being synced into the current capability specs. Detailed capability requirements, designs, and implementation tasks will be developed in focused follow-up changes before application implementation.
 
 ### Existing baseline
 
@@ -48,7 +50,7 @@ These are planning boundaries, not a dependency stack or a fixed implementation 
 
 ### New Capabilities
 
-These are intended specification boundaries for follow-up changes, not claims about current implementation:
+None delivered by this documentation change. The following are candidate specification boundaries for follow-up implementation, not delta specs for this change or claims about current implementation:
 
 - `page-publishing`: Editor-composed CMS pages and their public rendering.
 - `site-navigation`: CMS-controlled navigation and footer content.
@@ -64,4 +66,4 @@ None: no main capability specs exist yet. Existing Studio code will inform the b
 
 ## Impact
 
-This capture adds planning documentation only. Follow-up implementation will affect Studio schemas and Presentation configuration, SvelteKit routes and rendering, and the contact-submission integration. Localization must account for existing content; its migration approach belongs in that change. No application code, CMS content, main specs, workflow configuration, or external services are changed by this proposal.
+Adds the master project specification and its README entry point, completes this change's documentation plan and verification record, and archives the completed documentation change. Follow-up implementation will affect Studio schemas and Presentation configuration, SvelteKit routes and rendering, and the contact-submission integration. Localization must account for existing content; its migration approach belongs in that change. No application code, CMS content, current capability specs, project-wide workflow configuration, or external services change as part of this foundation.

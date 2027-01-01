@@ -123,19 +123,60 @@ pnpm exec sanity migrations run footer-settings --no-dry-run
 
 The migration preserves existing nested values, legacy fields, and array keys. It can run repeatedly and includes drafts as well as published documents. Update the Svelte site's query and rendering to use the nested object before editors change footer values. The old fields are deprecated and read-only in Studio; remove them only after the frontend rollout and data cleanup are complete.
 
+## Environment configuration
+
+From `/studio`, copy the empty template to create your ignored local configuration,
+then fill in the required values from the team's configuration:
+
+```sh
+cp .env.example .env.local
+```
+
+Alternatively, after signing in to Vercel, pull the configured Development values
+from the `hemsida-web` project into this directory:
+
+```sh
+vercel env pull .env.local --project hemsida-web --scope norrkoeping-vineyard
+```
+
+The example deliberately leaves every field empty. Keep actual values in
+`.env.local` or deployment environment settings; `.env.local` is ignored by Git.
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `SANITY_STUDIO_PROJECT_ID` | Yes | Sanity project identifier. |
+| `SANITY_STUDIO_DATASET` | Yes | Content dataset. |
+| `SANITY_STUDIO_APP_ID` | For targeting the existing Sanity Studio deployment | Identifies the deployed Studio application. Optional for local authoring. |
+| `SANITY_STUDIO_PREVIEW_ORIGIN` | No | Website origin used by Presentation; defaults to `http://127.0.0.1:5173`. |
+
+Studio and the CLI share the project/dataset configuration in `environment.ts`.
+Missing or blank required values produce a configuration error rather than
+silently connecting to another project or dataset. Sanity loads `.env.local` for
+development and CLI commands, and uses the configured values when building Studio.
+
+For a deployed Studio, supply these variables in the environment that builds
+`/studio`, with `SANITY_STUDIO_PREVIEW_ORIGIN=https://hemsida-web.vercel.app`
+when targeting the current deployed website. Rebuild Studio after changing them.
+The Vercel `hemsida-web` project builds only `/web`, so setting Studio variables
+there does not configure a separately hosted Studio.
+
+All `SANITY_STUDIO_*` values are public browser-bundle configuration. Do not put
+API tokens, email-service keys, or other secrets in them. Keep local credentials
+in ignored files or deployment environment settings. The frontend is still a
+skeleton and does not yet consume Sanity environment variables or implement
+authenticated previews.
+
 ## Local development
 
-The **Visuell redigering** tool embeds the SvelteKit website at
-`http://127.0.0.1:5173` and enables authenticated draft previews through
-`/preview/enable`. Run both local servers and use `http://127.0.0.1:3333` for
-the Studio. Document locations link pages and events to their website routes.
-For a deployed preview, set `SANITY_STUDIO_PREVIEW_ORIGIN` to the website's
-HTTPS origin before building the Studio and configure the website's private
-Viewer token and public Studio URL as described in `../hemsida/README.md`.
+Use Node.js 24 and run the Studio at `http://127.0.0.1:3333`. Presentation is
+configured to use the website origin above and `/preview/enable` and
+`/preview/disable`; those frontend endpoints and Visual Editing remain future
+implementation work.
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-The Studio is configured for project `bk7trcx2`, dataset `production`. Change those values in `sanity.config.ts` and `sanity.cli.ts` if this should connect to another Sanity project or dataset.
+Change the environment values to target another project, dataset, or Studio
+deployment. Configuration changes do not migrate any content.

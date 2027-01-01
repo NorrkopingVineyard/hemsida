@@ -27,9 +27,17 @@ Application scaffolding and deployment choices are future work.
 
 ## Collaboration
 
-- Use one focused OpenSpec change, feature branch from `main`, and PR by default.
-  Merge each independently verifiable part into `main` individually. Do not stack
-  PRs or use a shared feature integration branch; merge prerequisites first.
+- Give each SDD step that produces file changes its own branch from the latest
+  `main` and its own PR: Propose, Apply (including verification), and Archive.
+  Captured Explore output also gets its own PR; conversation-only exploration
+  needs none. Do not combine Apply and Archive in a single PR.
+- Before handing work back, commit and push that step's changes and open its PR
+  without waiting for a separate request. Do not leave completed work uncommitted.
+  Preserve interrupted planning work in a draft PR, clearly identifying what is
+  unfinished. If publication is blocked, report the reason and local state.
+- Wait for a step's PR to merge before starting the next step from updated `main`.
+  Merge each independently verifiable part individually. Do not stack PRs or use
+  a shared feature integration branch; merge prerequisites first.
 - The owning developer agrees the plan with their agent. Peer review is selective,
   not required for every change. Seek peer input for shared contracts, significant
   architectural decisions, risky migrations, or unresolved uncertainty, and

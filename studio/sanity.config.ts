@@ -5,13 +5,14 @@ import {presentationTool} from 'sanity/presentation'
 import {resolve} from './presentation'
 import {schemaTypes} from './schemaTypes'
 import {structure} from './structure'
+import {dataset, previewOrigin, projectId} from './environment'
 
 export default defineConfig({
   name: 'default',
   title: 'Norrköping Vineyard',
 
-  projectId: 'bk7trcx2',
-  dataset: 'production',
+  projectId,
+  dataset,
 
   plugins: [
     structureTool({structure}),
@@ -19,7 +20,7 @@ export default defineConfig({
       title: 'Visuell redigering',
       resolve,
       previewUrl: {
-        origin: process.env.SANITY_STUDIO_PREVIEW_ORIGIN || 'http://127.0.0.1:5173',
+        origin: previewOrigin,
         previewMode: {enable: '/preview/enable', disable: '/preview/disable'},
       },
     }),
