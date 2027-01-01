@@ -1,12 +1,12 @@
 <script lang="ts">
 	import {
-		ArrowLink, BodyText, Button, Heading, Hero, ImageAndText, Label, Lead, RoundedImage,
-		TextSection, type SectionBackground
+		ArrowLink, BodyText, Button, CardGrid, EventCard, FAQ, FollowUs, Heading, Hero,
+		ImageAndText, Label, Lead, RoundedImage, TextCard, TextSection, type SectionBackground
 	} from '#lib';
 	import ExampleBar from './ExampleBar.svelte';
-	import welcome from './images/welcome.jpg';
-	import worship from './images/worship.jpg';
-	import portrait from './images/worship-mobile.jpg';
+	import locationIcon from '@iconify-icons/ic/baseline-location-on';
+	import giftIcon from '@iconify-icons/ic/baseline-volunteer-activism';
+	import { events, photos, questions, values } from './examples';
 	import './showcase.css';
 
 	let subtitle = $state(false);
@@ -14,12 +14,18 @@
 	let action = $state(true);
 	let textBackground = $state<SectionBackground>('cream');
 	let imageBackground = $state<SectionBackground>('olive');
+	let eventBackground = $state<SectionBackground>('olive');
+	let socialBackground = $state<SectionBackground>('cream');
+	let valueBackground = $state<SectionBackground>('olive');
+	let contactBackground = $state<SectionBackground>('olive');
+	let faqBackground = $state<SectionBackground>('olive');
+	let labels = $state(true);
+	let images = $state(true);
 	let more = $state(false);
 	let contact: HTMLDialogElement;
 
 	const welcomePhoto = {
-		src: welcome,
-		alt: 'Två personer välkomnar varandra med en kram.',
+		...photos[2],
 		position: 'center 63%',
 		mobilePosition: 'center 32%'
 	};
@@ -27,21 +33,29 @@
 </script>
 
 <svelte:head>
+	<link rel="icon" href="data:," />
 	<title>Komponentdemo · Norrköping Vineyard</title>
 </svelte:head>
 
 <main id="demo">
 	<div class="intro">
 		<h1><span class="palette" aria-hidden="true"></span>Komponentdemo</h1>
-		<a href="#byggstenar">Byggstenar <span aria-hidden="true">↓</span></a>
+		<nav aria-label="Komponenter">
+			<a href="#evenemang">Evenemang</a>
+			<a href="#sociala-medier">Sociala medier</a>
+			<a href="#varderingar">Värderingar</a>
+			<a href="#kontaktkort">Ikonkort</a>
+			<a href="#faq">FAQ</a>
+			<a href="#byggstenar">Byggstenar <span aria-hidden="true">↓</span></a>
+		</nav>
 	</div>
 
 	<section id="hero">
 		<ExampleBar name="Hero" option="Underrubrik" bind:enabled={subtitle} />
 		<Hero
 			level={3}
-			photo={{ src: worship, alt: 'Lovsång under en gudstjänst.', position: 'center bottom' }}
-			mobileSrc={portrait}
+			photo={{ ...photos[0], position: 'center bottom' }}
+			mobileSrc={photos[1].src}
 			heading="Välkommen till Norrköping Vineyard"
 			subtitle={subtitle ? 'En familjär äkta gemenskap som tillber Gud' : undefined}
 		/>
@@ -58,6 +72,19 @@
 		/>
 	</section>
 
+	<section id="evenemang">
+		<ExampleBar name="Evenemangskort" option="Etikett" bind:enabled={labels}
+			bind:background={eventBackground} />
+		<div class="events">
+			<CardGrid>
+				{#each events as event}
+					<EventCard {...event} label={labels ? 'På gång' : undefined}
+						where="Kyrkan i Vasaparken" background={eventBackground} />
+				{/each}
+			</CardGrid>
+		</div>
+	</section>
+
 	<section id="valkommen">
 		<ExampleBar name="Bild och text" option="Fråga och knapp"
 			bind:enabled={action} bind:background={imageBackground} />
@@ -70,6 +97,52 @@
 			question={action ? 'Vill du veta mer eller har du frågor?' : undefined}
 			action={action ? contactAction : undefined}
 		/>
+	</section>
+
+	<section id="sociala-medier">
+		<ExampleBar name="Sociala medier" option="Bilder" bind:enabled={images}
+			bind:background={socialBackground} />
+		<FollowUs
+			level={3}
+			heading="Följ oss!"
+			body="På Instagram och Facebook uppdaterar vi varje vecka. Följ oss för att hålla dig uppdaterad om det senaste i vår församling!"
+			facebook="https://www.facebook.com/NpgVineyard"
+			instagram="https://instagram.com/norrkopingvineyard"
+			photos={images ? photos : []}
+			background={socialBackground}
+		/>
+	</section>
+
+	<section id="varderingar">
+		<ExampleBar name="Textrutor" bind:background={valueBackground} />
+		<div class="collection">
+			<Heading level={3} text="Våra värderingar" />
+			<CardGrid columns={2}>
+				{#each values as value}
+					<TextCard {...value} level={4} background={valueBackground} />
+				{/each}
+			</CardGrid>
+		</div>
+	</section>
+
+	<section id="kontaktkort">
+		<ExampleBar name="Ikonkort" bind:background={contactBackground} />
+		<div class="collection">
+			<CardGrid columns={2}>
+				<TextCard title="Hitta hit" icon={locationIcon} background={contactBackground}
+					body={'Kyrkan vid Vasaparken\nSödra Promenaden 106\n602 34 Norrköping'} />
+				<TextCard title="Ge en gåva" icon={giftIcon} background={contactBackground}
+					body={'Swish\nBankgiro'} />
+			</CardGrid>
+		</div>
+	</section>
+
+	<section id="faq">
+		<ExampleBar name="Frågor och svar" bind:background={faqBackground} />
+		<div class="collection">
+			<Heading level={3} text="Vanliga frågor" />
+			<FAQ items={questions} background={faqBackground} />
+		</div>
 	</section>
 
 	<section id="byggstenar">

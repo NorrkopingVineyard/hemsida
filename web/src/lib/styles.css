@@ -32,6 +32,13 @@
 	--radius-medium: 1.875rem;
 	--radius-large: clamp(3.6875rem, 5vw, 4.25rem);
 
+	--card-gap: 1.25rem;
+	--card-padding: clamp(var(--space-3), 2.65vw, 2.5rem);
+	--card-title: clamp(1.5rem, 2.12vw, 2rem);
+	--event-title: clamp(1.5rem, 2.65vw, 2.5rem);
+	--content-width: 73.125rem;
+	--icon-size: clamp(3.5rem, 6.42vw, 6.0625rem);
+
 	background: var(--cream);
 	color: var(--ink);
 	font: 100%/1.4 var(--body);

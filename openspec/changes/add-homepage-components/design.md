@@ -4,8 +4,8 @@
 
 The web app uses SvelteKit, Svelte 5, TypeScript and the `#lib` alias. Its
 layout adds a favicon and renders the route. There is no component library,
-font package or CSS framework. Page 2 contains two desktop Hem frames. Use
-only the single-photo frame and its mobile counterpart linked in the proposal.
+font package or CSS framework. Page 2 contains two desktop Hem frames. For the
+hero use the single-photo frame and its mobile counterpart linked in the proposal.
 
 ## Goals / Non-Goals
 
@@ -21,7 +21,7 @@ Keep shared styles and reusable Svelte components under `web/src/lib/`. Put
 sample data, example labels and demo interactions beside the root route.
 Use typed inputs for content, image sources, alternative text and destinations.
 Allow consumers to choose semantic heading levels independently of visual size.
-Compose the three larger examples from these elements. A single page template
+Compose the larger examples from these elements. A single page template
 would couple copy and positioning to Hem, while a separate gallery tool would
 duplicate the review surface already available at `/`.
 
@@ -67,6 +67,23 @@ the showcase. Reuse the [Vår kyrka](https://www.figma.com/design/R2Mm8UOqHZQ51R
 brown and blue surfaces. Use dark body text on blue for contrast. Keep the
 blue lead on cream and inherit the section foreground elsewhere. Select the
 action treatment from the surface so callers need only supply one prop.
+
+### Use static card layouts
+
+Use ordinary CSS grids for the Hem event and social rows. At 1512 px use
+three columns with 20 px gaps, about 457 × 331 px for each event image and
+376 × 493 px for each social image. Follow the supplied Page 2 screenshots
+for the eight Vår kyrka values and two Kontakt icon cards, using two columns
+of rounded boxes within a 1170 px content area. Keep all cards visible and
+stack them in source order on mobile. This review decision supersedes the
+inventory's two-image mobile limit and proposed values carousel for the demo.
+Use local photos as sample inputs and bundle icons locally. No live feed,
+carousel controls or contact form. Use the same neutral palette prop for
+card surfaces and the Follow us section.
+
+Keep values readable at all times. Demonstrate a separate FAQ with native
+details and summary elements for keyboard and pointer interaction. Reuse
+the card styling since the reference does not include an FAQ design.
 
 ### Keep the demo self-contained
 

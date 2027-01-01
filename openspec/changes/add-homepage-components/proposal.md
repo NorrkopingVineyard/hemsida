@@ -19,8 +19,11 @@ temporary showcase so reviewers can compare each piece with Figma.
   on Page 2 as component references.
 - Replace the welcome screen with a small showcase using local examples.
   Keep the components independent of the route, sample copy and Sanity.
-- Defer production page composition, navigation and menu behavior, event cards,
-  social sections, footer, additional hero layouts and CMS integration.
+- Include static event cards, a Follow us section with social links and
+  image cards, values and contact cards, and a separate expandable FAQ.
+  Use the supplied Page 2 screenshots and local demo images.
+- Defer production page composition, navigation and menu behavior, the
+  email form, footer, additional hero layouts and CMS integration.
 
 ## Capabilities
 

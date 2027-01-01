@@ -14,6 +14,15 @@ importers:
       '@fontsource-variable/roboto':
         specifier: ^6.0.1
         version: 6.0.1
+      '@iconify-icons/akar-icons':
+        specifier: ^2.0.0
+        version: 2.0.0
+      '@iconify-icons/ic':
+        specifier: ^2.0.0
+        version: 2.0.0
+      '@iconify/svelte':
+        specifier: ^5.2.5
+        version: 5.2.5(svelte@5.60.2)
     devDependencies:
       '@sveltejs/adapter-auto':
         specifier: ^8.0.1
@@ -44,6 +53,20 @@ packages:
 
   '@fontsource-variable/roboto@6.0.1':
     resolution: {integrity: sha512-WGlSZKgDzoDUWBGtNLfuSSK3o9/cnVaMZpemDB54dbIzfTWCsD2br4nfwMK5SsiQBgwb8JolusfxA/GWCN+iIw==}
+
+  '@iconify-icons/akar-icons@2.0.0':
+    resolution: {integrity: sha512-/6st2L1hSQ6jN4TEtc+1YM1SdkICZdBL8tiqFKCW1PWtlqNF/KTxE+m1RfYCV0YLDe9j3Lfs5yjvLSIjbPdiWg==}
+
+  '@iconify-icons/ic@2.0.0':
+    resolution: {integrity: sha512-/DQSb+Ro6U77XqOiXYBhi7ALt37zm8iPmta6N4saWk56kqpnc7Jy2vREWRNYn5J24Cwop6JZvtzHnz/EG5079g==}
+
+  '@iconify/svelte@5.2.5':
+    resolution: {integrity: sha512-NaWPXgANsGqPgWFO09vAvHBVmQLlsasDnkLijiNKroh/HU7kpRthFh25yF1HSLBKVtmlg2UFPbYEncTJQCUi4Q==}
+    peerDependencies:
+      svelte: '>5.0.0'
+
+  '@iconify/types@2.0.0':
+    resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -487,6 +510,21 @@ snapshots:
   '@fontsource-variable/gabarito@6.0.1': {}
 
   '@fontsource-variable/roboto@6.0.1': {}
+
+  '@iconify-icons/akar-icons@2.0.0':
+    dependencies:
+      '@iconify/types': 2.0.0
+
+  '@iconify-icons/ic@2.0.0':
+    dependencies:
+      '@iconify/types': 2.0.0
+
+  '@iconify/svelte@5.2.5(svelte@5.60.2)':
+    dependencies:
+      '@iconify/types': 2.0.0
+      svelte: 5.60.2
+
+  '@iconify/types@2.0.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

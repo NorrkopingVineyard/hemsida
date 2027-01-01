@@ -23,6 +23,12 @@
 	border-bottom: 1px solid var(--olive);
 }
 
+.intro nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-1) var(--space-3);
+}
+
 .intro h1, .intro a {
 	display: flex;
 	align-items: center;
@@ -108,4 +114,18 @@ dialog p {
 
 dialog::backdrop {
 	background: rgb(0 0 0 / 50%);
+}
+
+.events {
+	margin: var(--space-4) max(var(--gutter), 3.3%);
+}
+
+.collection {
+	max-width: var(--content-width);
+	width: calc(100% - 2 * var(--gutter));
+	margin: var(--space-4) auto;
+}
+
+.collection > h3 {
+	margin-bottom: clamp(var(--space-3), 4vw, var(--space-6));
 }

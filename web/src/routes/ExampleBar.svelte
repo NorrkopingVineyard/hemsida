@@ -7,8 +7,8 @@
 
 	let { name, option, enabled = $bindable(), background = $bindable() }: {
 		name: string;
-		option: string;
-		enabled: boolean;
+		option?: string;
+		enabled?: boolean;
 		background?: SectionBackground;
 	} = $props();
 </script>
@@ -26,10 +26,12 @@
 			{/each}
 		</div>
 	{/if}
-	<label>
-		{option}
-		<input type="checkbox" role="switch" bind:checked={enabled} />
-	</label>
+	{#if option}
+		<label>
+			{option}
+			<input type="checkbox" role="switch" bind:checked={enabled} />
+		</label>
+	{/if}
 </div>
 
 <style>

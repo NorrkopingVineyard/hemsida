@@ -12,12 +12,29 @@
 - [x] 2.2 Compose the blue lead with body and arrow link and the olive image-and-text example with a light action. Show them on `/` and verify the image stacks above the text on mobile. Check longer copy and omitted body, link, question and action in their respective examples.
 - [x] 2.3 Confirm the same library components work with independent example data. Check that the built showcase uses local assets, makes no Figma or CMS requests and works without Sanity configuration.
 - [x] 2.4 Add an optional background prop to both text compositions and independent swatches on the showcase. Verify defaults, foreground and button contrast, keyboard use and isolation across all four choices.
+- [x] 2.5 Add static event and Follow us examples with reusable cards, local images, social links and neutral background choices. Check desktop rows, mobile stacking, optional labels and omitted images.
+- [x] 2.6 Add the always-visible values and contact icon cards plus a separate native FAQ. Verify desktop and mobile layouts, keyboard and pointer operation, focus and independent answers.
 
 ## 3. Final verification
 
 - [x] 3.1 Compare the implementation with every acceptance scenario and the selected Figma components at 1512 px and 402 px. Inspect an intermediate width for clipping and overflow. Run `pnpm check` and `pnpm build` in `web/` and `pnpm spec:validate` at the repository root. Record results, visual differences, skipped checks and remaining gaps. Leave this task open while required checks or scenarios remain unresolved.
 
 ## Verification record
+
+- Compared the built card layouts with the supplied Page 2 screenshots and
+  available Hem measurements in Chrome. At 1512 px the event photos measured
+  457 × 331 px and the social photos about 377 × 494 px. Values and icon
+  cards used two 575 px columns. Checked 820, 402 and 320 px widths, including
+  single-column mobile layouts with all items visible and no page overflow.
+- Verified optional labels and images, locally loaded assets, all four colors
+  for each example, and FAQ focus, Enter, Space, pointer and independent open
+  states. Rechecked the existing actions and dialog. Chrome reported no errors
+  or warnings. The demo links to social profiles without loading external
+  content. External destinations were not tested.
+- Figma reached its read limit. As agreed, the event and social demos reuse
+  the local photos instead of the original posts and event artwork. The gift
+  icon uses a hand with a heart. No payment numbers are shown. The FAQ uses
+  sample copy and a matching card treatment without a separate Figma frame.
 
 - Verified all four background choices in each example with Chrome. Checked
   keyboard and pointer selection, focus visibility, independent content toggles
@@ -48,4 +65,4 @@
   `pnpm build` passed in `web/`. Adapter-auto reported no deployment target
   locally. Root `pnpm spec:validate` passed. No outstanding acceptance gaps
   identified. Other browsers, deployment and live CMS integration were not
-  tested. Developer visual review is pending before PR creation.
+  tested. The developer approved opening the PR after verification.
