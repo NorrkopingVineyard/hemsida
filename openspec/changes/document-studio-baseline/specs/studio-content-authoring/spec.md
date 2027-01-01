@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Describe the existing Studio behavior editors use to compose pages, manage shared site content, and maintain gatherings and events. This baseline covers authoring rather than public website rendering or future capabilities.
+Describe the existing Studio behavior editors use to compose pages, manage shared site content, and maintain gatherings and events. Public rendering and future features are outside this baseline.
 
 ## ADDED Requirements
 
@@ -38,9 +38,17 @@ The Studio SHALL let editors add, remove, and reorder hero, text, image-and-text
 - **WHEN** an editor adds available section types and changes their order
 - **THEN** the page's section list records the chosen sections in that order
 
+#### Scenario: Check section content
+- **WHEN** a hero lacks a heading, a text section lacks a body, an image-and-text section lacks a heading, image or image description, or an FAQ item lacks a question or answer
+- **THEN** Studio validation identifies the missing required fields
+
+#### Scenario: Check card limits
+- **WHEN** a card grid has no cards, more than six cards, or a card without a title
+- **THEN** Studio validation reports the corresponding count or title error
+
 ### Requirement: Author page-based navigation
 
-The Studio SHALL allow editors to order main navigation items and one level of submenu items. Each item SHALL require a label and a page reference. Legacy external-URL and new-tab fields SHALL remain read-only when present.
+The Studio SHALL allow editors to order main navigation items and one level of submenu items. Each item SHALL require a label and a reference to an existing page. Legacy external-URL and new-tab fields SHALL remain read-only when present.
 
 #### Scenario: Configure a submenu
 - **WHEN** an editor edits a navigation item
@@ -62,9 +70,13 @@ The Studio SHALL expose site name and logo settings and a structured footer with
 - **WHEN** a supplied footer email is invalid or a social URL uses a scheme other than HTTP or HTTPS
 - **THEN** Studio validation reports an error for that value
 
+#### Scenario: Inspect legacy footer values
+- **WHEN** legacy footer fields have values and the structured footer is absent
+- **THEN** those fields are visible as read-only and become hidden when the structured footer is present
+
 ### Requirement: Choose one reusable link target
 
-A reusable content or footer link SHALL require a label and exactly one target: a page reference or an external URL. The external new-tab option SHALL be shown when an external URL is supplied. This requirement concerns link authoring, not browser navigation behavior.
+A reusable content or footer link SHALL require a label and exactly one target, either an existing page or an external URL. The external new-tab option SHALL be shown when an external URL is supplied. With no external URL the option SHALL be hidden.
 
 #### Scenario: Select a link target
 - **WHEN** an editor supplies a label and either a page reference or an external URL
@@ -73,6 +85,14 @@ A reusable content or footer link SHALL require a label and exactly one target: 
 #### Scenario: Ambiguous or absent link target
 - **WHEN** a reusable link object contains both target choices or neither
 - **THEN** Studio validation reports that exactly one target must be selected
+
+### Requirement: Edit inline rich-text links
+
+The Studio SHALL provide a required URL and an optional new-tab choice for an inline rich-text link.
+
+#### Scenario: Inline link without a URL
+- **WHEN** an editor adds a link annotation to rich text and leaves its URL empty
+- **THEN** Studio validation flags the missing URL without requesting a label or page reference
 
 ### Requirement: Maintain recurring gatherings
 

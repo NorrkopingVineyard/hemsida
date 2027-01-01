@@ -2,28 +2,24 @@
 
 ## Why
 
-The accepted website-foundation proposal calls for documenting the existing Studio before extending it. The application already supports content authoring, but no main OpenSpec specs describe that behavior, making future changes harder to compare with the current implementation.
+[NV-2](https://linear.app/oskars-projects/issue/NV-2/audit-the-current-sanity-structure) asks which parts of [R2–R8](../../../docs/project-specification.md#first-release-requirements) editors can use today. The foundation is archived, but field descriptions and example queries still make it easy to mistake planned website behavior for implemented features.
 
 ## What Changes
 
-- Record the existing Studio's page composition, settings/navigation/footer authoring, reusable links, and gathering/event authoring as a baseline specification.
-- Distinguish implemented editing behavior from descriptive promises in field help text, old frontend examples, and Presentation route configuration.
-- Add a concise baseline reference and limitations to the Studio README during Apply, with verification evidence recorded alongside the tasks.
-- Verify the baseline against current source and local checks before archiving it into the main specs. This is the first specification of existing behavior, not a feature addition.
-- Exclude application code changes, new schema fields, content writes or migrations, deployments, dependency upgrades, and frontend work. Localization, flexible event landing pages, contact forms, and working Visual Editing remain separate future changes.
+- Record the editor workflows already defined by Studio, including validation failures and the different rules for navigation, reusable links and rich text.
+- Compare each release requirement with source evidence in the [design](design.md). Identify gaps and focused follow-ups without settling future product decisions.
+- During a separate Apply, verify these scenarios and update the Studio README to distinguish current authoring from illustrative queries, preview mappings and future rendering.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `studio-content-authoring`: The existing editor-facing contract for composing pages, managing site settings, linking content, and editing recurring gatherings and one-off events. New to the specification inventory; already present in Studio code.
-
-This capability owns Studio authoring behavior. The website-foundation proposal's future page-rendering, event-discovery, navigation, and Visual Editing capabilities will reference it without claiming those frontend behaviors exist now.
+- `studio-content-authoring` documents existing page, shared settings, gathering and event editing behavior for the first time in OpenSpec.
 
 ### Modified Capabilities
 
-None. No main specs currently exist.
+None.
 
 ## Impact
 
-Planning artifacts, Studio documentation, and eventually a main authoring specification through Archive. No public API, stored document shape, application behavior, production content, or external service changes. The accepted `establish-website-foundation` proposal remains the overall direction and is not archived by this change.
+[PR #3](https://github.com/NorrkopingVineyard/hemsida/pull/3) covers planning only. Apply is limited to documentation and verification. Archive can promote verified requirements into the main specs. No changes to schemas, dependencies, applications, CMS data, deployments or public routes are proposed.
