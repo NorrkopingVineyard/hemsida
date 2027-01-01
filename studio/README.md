@@ -5,12 +5,17 @@ gatherings and one-off events. The [web app](../web/src/routes) still displays
 the SvelteKit welcome page. Publishing content in Studio does not yet update
 that page.
 
+Studio displays Swedish labels. The English section names below include
+their schema identifiers, such as `eventsSection`, for reference.
+
 ## Build a page
 
-Open **Sidor**. Under **Sidinnehåll**, enter the required title and slug.
-Under **Sök och delning**, optionally add a summary, search title, search
-description and sharing image. The [page model](schemaTypes/page.ts) lets you
-add, remove and drag sections into order. The section list is optional.
+Open the page list and select a page. Enter the required title and slug in
+the content tab. In the search and sharing tab, you can add a summary,
+search title, search description and sharing image.
+
+The [page model](schemaTypes/page.ts) lets you add, remove and drag sections
+into order. The section list is optional.
 
 | Section | What to enter |
 | --- | --- |
@@ -19,9 +24,9 @@ add, remove and drag sections into order. The section list is optional.
 | Image and text (`imageAndText`) | Supply a heading, image and image description. Choose left or right placement. |
 | Cards (`cardGrid`) | Add one to six cards. Each needs a title. |
 | FAQ (`faqList`) | Each item needs a question and a rich-text answer. |
-| Utvalda evenemang (`eventsSection`) | Choose at least one existing gathering or event. Mix both types and drag to reorder. Duplicate references fail validation. |
-| Återkommande samlingar (`recurringEventsSection`) | Edit the heading and introduction for a gathering list. |
-| Kommande evenemang (`upcomingEventsSection`) | Edit the heading and introduction for an upcoming event list. |
+| Selected events (`eventsSection`) | Choose at least one existing gathering or event. Mix both types and drag to reorder. Duplicate references fail validation. |
+| Recurring gatherings (`recurringEventsSection`) | Edit the heading and introduction for a gathering list. |
+| Upcoming events (`upcomingEventsSection`) | Edit the heading and introduction for an upcoming event list. |
 
 All three [event sections](schemaTypes/blocks/eventSections.ts) offer a heading
 and introduction on any page. Only the selected list stores references. Create
@@ -30,9 +35,9 @@ their entries.
 
 ## Edit shared content and links
 
-**Webbplatsinställningar** opens the shared [siteSettings document](schemaTypes/siteSettings.ts).
-Use **Allmänt** for the site name, logo and logo description. Under **Huvudmeny**,
-order the menu and one level of submenu items. Under **Sidfot**, edit the
+Open site settings to edit the shared [siteSettings document](schemaTypes/siteSettings.ts).
+Use the general tab for the site name, logo and logo description. In the main
+menu tab, order the menu and one level of submenu items. In the footer tab, edit the
 [footer](schemaTypes/objects/footerSettings.ts) introduction, ordered columns
 and links, address, email, phone and copyright. Supply a valid email if used.
 Instagram and Facebook require full HTTP or HTTPS URLs when present.
@@ -49,14 +54,14 @@ partially filled footer hides them. Check for older values before cleanup.
 
 ## Maintain gatherings and events
 
-- **[Återkommande samlingar](schemaTypes/recurringEvent.ts)** requires a name,
+- A **[recurring gathering](schemaTypes/recurringEvent.ts)** requires a name,
   status (active or paused) and frequency. New records start active and weekly.
-  Weekly, fortnightly and monthly schedules offer a weekday. Choosing **Annat**
-  hides it. Use the schedule note for exceptions or custom timing. Start and
+  Weekly, fortnightly and monthly schedules offer a weekday. The custom
+  frequency (`other`) hides it. Use the schedule note for exceptions or custom timing. Start and
   end times are strings. The 24-hour examples are guidance with no format or
   ordering check. Add location, summary, image, image description and an
   information URL as needed.
-- **[Engångsevenemang](schemaTypes/oneOffEvent.ts)** requires a name, slug and
+- A **[one-off event](schemaTypes/oneOffEvent.ts)** requires a name, slug and
   start timestamp. The end may be absent, equal to the start or later. An
   earlier end fails, even though the Swedish error wording suggests equality
   would also fail. Add location, summary, image, image description, rich-text
