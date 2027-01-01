@@ -2,7 +2,7 @@
 
 ## Why
 
-[NV-2](https://linear.app/oskars-projects/issue/NV-2/audit-the-current-sanity-structure) asks which parts of [R2–R8](../../../docs/project-specification.md#first-release-requirements) editors can use today. The foundation is archived, but field descriptions and example queries still make it easy to mistake planned website behavior for implemented features.
+[NV-2](https://linear.app/oskars-projects/issue/NV-2/audit-the-current-sanity-structure) asks which parts of [R2–R8](../../../../docs/project-specification.md#first-release-requirements) editors can use today. The foundation is archived, but field descriptions and example queries still make it easy to mistake planned website behavior for implemented features.
 
 ## What Changes
 
