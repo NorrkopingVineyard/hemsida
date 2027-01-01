@@ -1,19 +1,93 @@
 # Church website content studio
 
-This Sanity Studio is the content source for the church website. Editors build pages from sections and update the site navigation and footer in one place.
+Use the [Studio menu](structure.ts) to edit pages, shared settings, recurring
+gatherings and one-off events. The [web app](../web/src/routes) still displays
+the SvelteKit welcome page. Publishing content in Studio does not yet update
+that page.
 
-## Content model
+## Build a page
 
-- **Pages** have a title, URL slug, search metadata, and an ordered section list. Editors can add a hero, text, image and text, cards, FAQs, recurring gatherings, or upcoming events.
-- **Site settings** holds the main navigation and a nested `footer` object containing footer text, link columns, contact details, and copyright. General settings, navigation, and footer have separate tabs. It is a singleton in the Studio.
-- **Recurring gatherings** are ongoing services and meetups, with a frequency, day, time, and location.
-- **One-off events** are conferences and special events, with start and end dates, event details, and an optional registration link.
+Open **Sidor**. Under **Sidinnehåll**, enter the required title and slug.
+Under **Sök och delning**, optionally add a summary, search title, search
+description and sharing image. The [page model](schemaTypes/page.ts) lets you
+add, remove and drag sections into order. The section list is optional.
 
-Main navigation and submenu links must point to a page on the website. Footer and content links can point to a page or an external URL. The Svelte site should resolve page references to their slugs and render each `sections[]` item based on `_type`. Keep `_key` in array projections so section keys are stable.
+| Section | What to enter |
+| --- | --- |
+| Hero (`hero`) | A heading is required. Image, introduction and link are optional. |
+| Text (`textSection`) | Enter a rich-text body. The heading is optional. |
+| Image and text (`imageAndText`) | Supply a heading, image and image description. Choose left or right placement. |
+| Cards (`cardGrid`) | Add one to six cards. Each needs a title. |
+| FAQ (`faqList`) | Each item needs a question and a rich-text answer. |
+| Utvalda evenemang (`eventsSection`) | Choose at least one existing gathering or event. Mix both types and drag to reorder. Duplicate references fail validation. |
+| Återkommande samlingar (`recurringEventsSection`) | Edit the heading and introduction for a gathering list. |
+| Kommande evenemang (`upcomingEventsSection`) | Edit the heading and introduction for an upcoming event list. |
 
-Legacy external navigation fields are retained as read-only fields for existing content. Replace any external menu entry with a page reference before publishing. The frontend must resolve navigation solely from `pageSlug` and ignore legacy `url` and `openInNewTab` values.
+All three [event sections](schemaTypes/blocks/eventSections.ts) offer a heading
+and introduction on any page. Only the selected list stores references. Create
+the records first. The other two lists rely on a future website query to choose
+their entries.
+
+## Edit shared content and links
+
+**Webbplatsinställningar** opens the shared [siteSettings document](schemaTypes/siteSettings.ts).
+Use **Allmänt** for the site name, logo and logo description. Under **Huvudmeny**,
+order the menu and one level of submenu items. Under **Sidfot**, edit the
+[footer](schemaTypes/objects/footerSettings.ts) introduction, ordered columns
+and links, address, email, phone and copyright. Supply a valid email if used.
+Instagram and Facebook require full HTTP or HTTPS URLs when present.
+
+| Where | Link rules |
+| --- | --- |
+| Main menu and submenu | Enter a label and select an existing page. Legacy URL and new-tab values appear read-only when present. An old URL cannot satisfy the page requirement. |
+| [Section, card and footer links](schemaTypes/objects/link.ts) | Enter a label and choose exactly one target, either an existing page or an external URL. The new-tab option appears only with a URL. |
+| [Inline rich text](schemaTypes/objects/richText.ts) | Select text and supply a URL. Opening in a new tab is optional. |
+
+Create pages before selecting them in these pickers. Legacy footer values
+are read-only and visible only while the structured footer is absent. Even a
+partially filled footer hides them. Check for older values before cleanup.
+
+## Maintain gatherings and events
+
+- **[Återkommande samlingar](schemaTypes/recurringEvent.ts)** requires a name,
+  status (active or paused) and frequency. New records start active and weekly.
+  Weekly, fortnightly and monthly schedules offer a weekday. Choosing **Annat**
+  hides it. Use the schedule note for exceptions or custom timing. Start and
+  end times are strings. The 24-hour examples are guidance with no format or
+  ordering check. Add location, summary, image, image description and an
+  information URL as needed.
+- **[Engångsevenemang](schemaTypes/oneOffEvent.ts)** requires a name, slug and
+  start timestamp. The end may be absent, equal to the start or later. An
+  earlier end fails, even though the Swedish error wording suggests equality
+  would also fail. Add location, summary, image, image description, rich-text
+  details and an optional registration URL.
+
+## Website work still open
+
+The [release requirements](../docs/project-specification.md#first-release-requirements)
+describe planned visitor experiences.
+
+- **R2–R3** need page routing, section renderers and shared navigation, identity
+  and footer rendering. Decide how missing references and empty sections appear.
+- **R4–R5** need event filtering, ordering, time zone rules and public rendering.
+  One-off records still need composable landing pages and detail routes.
+- **R6** needs a reusable contact section and submission handling, including
+  validation, delivery, feedback and abuse prevention.
+- **R7** has [Presentation locations](presentation.ts) and [preview configuration](sanity.config.ts).
+  The website still needs preview endpoints, live draft updates, section
+  reordering reflected in preview and click-to-edit. A gathering location
+  mapping alone does not require a public detail page.
+- **R8** needs independent Swedish and English publishing, a Swedish default,
+  a language switch and decisions about localized routes, shared content and
+  missing translations. Swedish Studio labels provide no translation workflow.
 
 ## Example Svelte site queries
+
+These examples illustrate possible projections. The web app does not run them.
+The first keeps section keys, resolves page references and illustrates one
+filtering policy. It selects active gatherings and uses end time (or start if
+absent) as the event cutoff. Automatic lists sort by gathering name or event
+start. The second illustrates a field-by-field fallback for older footer data.
 
 Fetch a page by its slug:
 
@@ -98,21 +172,11 @@ Fetch global header and footer data:
 }
 ```
 
-## Events page sections
-
-For a combined event section on the start page or another page, add **Utvalda evenemang** (`eventsSection`). Its reference list accepts both recurring gatherings and one-off events. Editors choose the cards, drag them into order, and customize the heading and introduction. Paused gatherings, past one-off events, and missing references are excluded automatically. Selecting a document does not copy its content; updates to that event are reflected wherever it is selected.
-
-On the existing page with slug `events`, add **Återkommande samlingar** and **Kommande evenemang** to the section list. Both sections can also be used on other pages. Editors can change their headings, introductions, and placement; event content stays in the event documents.
-
-Recurring sections load published gatherings with status `active`, sorted by name; paused gatherings are excluded. Upcoming sections load published one-off events whose end time has not passed, sorted by start time. When no end time is set, the event stops appearing at its start time. Set an end time to keep an event visible while it is ongoing.
-
-The website renders both using a shared event card with an image (or a blank image area), schedule or date, location, summary, and optional information or registration link. One-off dates use Swedish formatting in the `Europe/Stockholm` timezone. Empty sections show a short message. CMS headings retain their stored casing; card titles are uppercased using CSS.
-
 ## Footer data migration
 
-The footer uses a structured Sanity object, with normal editor fields rather than a raw JSON text input. Website consumers should read `settings.footer.intro`, `settings.footer.columns`, and the other footer fields using the query above. It falls back to legacy fields during rollout.
-
-Under **Sidfot → Sociala medier**, editors can enter full Instagram and Facebook URLs. The website displays each configured platform as a clickable icon below the contact details; empty URLs do not display an icon.
+The [footer migration](migrations/footer-settings/index.ts) is a separate
+maintenance operation. Its presence does not establish which records have been
+migrated. Confirm the target dataset and review the dry run before making writes.
 
 Preview the migration, then apply it to copy existing footer content into the nested object:
 
