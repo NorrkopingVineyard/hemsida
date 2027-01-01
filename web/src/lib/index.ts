@@ -1,3 +1,4 @@
+export { sectionBackgrounds, type SectionBackground } from './background';
 export { default as ArrowLink } from './ArrowLink.svelte';
 export { default as BodyText } from './BodyText.svelte';
 export { default as Button } from './Button.svelte';

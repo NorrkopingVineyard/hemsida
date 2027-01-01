@@ -12,7 +12,9 @@ temporary showcase so reviewers can compare each piece with Figma.
   headings, lead and body text, labels, arrow links, light and primary buttons,
   and rounded images.
 - Demonstrate those pieces in the selected single-photo hero, lead text with
-  arrow link and olive image-and-text example. Use [desktop Hem](https://www.figma.com/design/R2Mm8UOqHZQ51RitHBwYUW/?node-id=121-3)
+  arrow link and image-and-text example. Give both text compositions an
+  optional background prop and independent color controls in the showcase.
+  Use [desktop Hem](https://www.figma.com/design/R2Mm8UOqHZQ51RitHBwYUW/?node-id=121-3)
   and [mobile Hem](https://www.figma.com/design/R2Mm8UOqHZQ51RitHBwYUW/?node-id=222-496)
   on Page 2 as component references.
 - Replace the welcome screen with a small showcase using local examples.

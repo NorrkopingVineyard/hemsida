@@ -1,6 +1,7 @@
 <script lang="ts">
 	import {
-		ArrowLink, BodyText, Button, Heading, Hero, ImageAndText, Label, Lead, RoundedImage, TextSection
+		ArrowLink, BodyText, Button, Heading, Hero, ImageAndText, Label, Lead, RoundedImage,
+		TextSection, type SectionBackground
 	} from '#lib';
 	import ExampleBar from './ExampleBar.svelte';
 	import welcome from './images/welcome.jpg';
@@ -11,6 +12,8 @@
 	let subtitle = $state(false);
 	let details = $state(true);
 	let action = $state(true);
+	let textBackground = $state<SectionBackground>('cream');
+	let imageBackground = $state<SectionBackground>('olive');
 	let more = $state(false);
 	let contact: HTMLDialogElement;
 
@@ -45,19 +48,21 @@
 	</section>
 
 	<section id="text">
-		<ExampleBar name="Text" option="Brödtext och länk" bind:enabled={details} />
-		<div class="text-example">
-			<TextSection
-				lead="Vi är en kyrka i Norrköping som längtar efter att Guds rike ska få göra skillnad i oss och i vår stad."
-				body={details ? 'Vi är en kristen församling som är en del av Vineyardrörelsen i Sverige men också en del av Guds stora världsvida familj som tror på och följer Jesus!' : undefined}
-				link={details ? { href: '#valkommen', label: 'Läs mer om oss här' } : undefined}
-			/>
-		</div>
+		<ExampleBar name="Text" option="Brödtext och länk"
+			bind:enabled={details} bind:background={textBackground} />
+		<TextSection
+			background={textBackground}
+			lead="Vi är en kyrka i Norrköping som längtar efter att Guds rike ska få göra skillnad i oss och i vår stad."
+			body={details ? 'Vi är en kristen församling som är en del av Vineyardrörelsen i Sverige men också en del av Guds stora världsvida familj som tror på och följer Jesus!' : undefined}
+			link={details ? { href: '#valkommen', label: 'Läs mer om oss här' } : undefined}
+		/>
 	</section>
 
 	<section id="valkommen">
-		<ExampleBar name="Bild och text" option="Fråga och knapp" bind:enabled={action} />
+		<ExampleBar name="Bild och text" option="Fråga och knapp"
+			bind:enabled={action} bind:background={imageBackground} />
 		<ImageAndText
+			background={imageBackground}
 			level={3}
 			photo={welcomePhoto}
 			heading="Du är välkommen!"

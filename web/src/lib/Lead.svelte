@@ -7,6 +7,6 @@
 <style>
 	p {
 		font: var(--black-weight) var(--lead)/1.2 var(--display);
-		color: var(--blue);
+		color: var(--lead-color, var(--blue));
 	}
 </style>

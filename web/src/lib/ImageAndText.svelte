@@ -1,11 +1,13 @@
 <script lang="ts">
+	import type { SectionBackground } from './background';
 	import BodyText from './BodyText.svelte';
 	import Button from './Button.svelte';
 	import Heading from './Heading.svelte';
 	import Label from './Label.svelte';
 	import RoundedImage, { type Photo } from './RoundedImage.svelte';
 
-	let { photo, heading, body, question, action, level = 2 }: {
+	let { photo, heading, body, question, action, level = 2, background = 'olive' }: {
+		background?: SectionBackground;
 		photo: Photo;
 		heading: string;
 		body: string;
@@ -15,7 +17,7 @@
 	} = $props();
 </script>
 
-<div class="section">
+<div class="section" data-section-background={background}>
 	<div class="layout">
 		<div class="photo">
 			<RoundedImage {photo} />
@@ -29,7 +31,7 @@
 						<Label text={question} prominent />
 					{/if}
 					{#if action}
-						<Button {...action} variant="light" />
+						<Button {...action} variant={background === 'cream' ? 'primary' : 'light'} />
 					{/if}
 				</div>
 			{/if}
@@ -39,7 +41,6 @@
 
 <style>
 	.section {
-		background: var(--olive);
 		padding: clamp(var(--space-4), 6.4vw, 6rem) 9.45%;
 	}
 

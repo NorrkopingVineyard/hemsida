@@ -39,6 +39,28 @@
 	overflow-wrap: anywhere;
 }
 
+[data-section-background] {
+	background: var(--cream);
+	color: var(--ink);
+	--lead-color: var(--blue);
+}
+
+[data-section-background="olive"] {
+	background: var(--olive);
+	--lead-color: var(--brown);
+}
+
+[data-section-background="brown"] {
+	background: var(--brown);
+	color: var(--cream);
+	--lead-color: var(--cream);
+}
+
+[data-section-background="blue"] {
+	background: var(--blue);
+	--lead-color: var(--ink);
+}
+
 *, *::before, *::after {
 	box-sizing: border-box;
 }

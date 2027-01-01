@@ -58,6 +58,16 @@ blank welcome image are placeholders. Use the desktop welcome photo at both
 sizes and the respective Hem hero crops. Keep the primary button on cream in
 the standalone examples.
 
+### Choose the background per instance
+
+Expose an optional `background` prop on `TextSection` and `ImageAndText`.
+The design system owns the four palette names. Each component resolves its
+own default (cream and olive respectively). Keep interactive selection in
+the showcase. Reuse the [Vår kyrka](https://www.figma.com/design/R2Mm8UOqHZQ51RitHBwYUW/?node-id=129-55)
+brown and blue surfaces. Use dark body text on blue for contrast. Keep the
+blue lead on cream and inherit the section foreground elsewhere. Select the
+action treatment from the surface so callers need only supply one prop.
+
 ### Keep the demo self-contained
 
 Use the selected source images from Figma as local assets with responsive

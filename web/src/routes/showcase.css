@@ -55,10 +55,6 @@
 	border-top: 1px solid var(--olive);
 }
 
-.text-example {
-	padding-block: var(--space-6);
-}
-
 #byggstenar h2, dialog h2 {
 	font: 800 var(--heading)/1.2 var(--display);
 	color: var(--brown);

@@ -11,12 +11,20 @@
 - [x] 2.1 Obtain the selected desktop and mobile photo assets from the linked Figma frames. Compose the rounded single-photo hero and verify its crop, heading contrast and optional subtitle at both reference widths.
 - [x] 2.2 Compose the blue lead with body and arrow link and the olive image-and-text example with a light action. Show them on `/` and verify the image stacks above the text on mobile. Check longer copy and omitted body, link, question and action in their respective examples.
 - [x] 2.3 Confirm the same library components work with independent example data. Check that the built showcase uses local assets, makes no Figma or CMS requests and works without Sanity configuration.
+- [x] 2.4 Add an optional background prop to both text compositions and independent swatches on the showcase. Verify defaults, foreground and button contrast, keyboard use and isolation across all four choices.
 
 ## 3. Final verification
 
 - [x] 3.1 Compare the implementation with every acceptance scenario and the selected Figma components at 1512 px and 402 px. Inspect an intermediate width for clipping and overflow. Run `pnpm check` and `pnpm build` in `web/` and `pnpm spec:validate` at the repository root. Record results, visual differences, skipped checks and remaining gaps. Leave this task open while required checks or scenarios remain unresolved.
 
 ## Verification record
+
+- Verified all four background choices in each example with Chrome. Checked
+  keyboard and pointer selection, focus visibility, independent content toggles
+  and the contact dialog. Confirmed cream and olive defaults and the primary
+  action on cream. Compared foreground colors against each surface. Dark ink
+  on blue gives 6.07:1 contrast and cream on brown gives 11.56:1. Rechecked
+  layout at 402, 820 and 1512 px, local assets, types, build and strict specs.
 
 - Compared the built showcase in Chrome against the selected Page 2 frames at
   1512 px and 402 px and inspected an 820 px viewport. No horizontal overflow

@@ -54,7 +54,7 @@ The hero SHALL overlay a readable heading and optional subtitle near the lower l
 
 ### Requirement: Text and image compositions
 
-The library SHALL support a blue lead with optional body and arrow link, and an olive section with a rounded photo, heading, body, optional question and light action.
+The library SHALL support a lead with optional body and arrow link, and an image-and-text section with a rounded photo, heading, body, optional question and action.
 
 #### Scenario: Responsive composition
 
@@ -66,3 +66,19 @@ The library SHALL support a blue lead with optional body and arrow link, and an 
 
 - **WHEN** the lead has no body or link and the olive section has no question or action
 - **THEN** both examples retain their supplied content without empty controls, stray arrows or gaps reserved for omitted content
+
+### Requirement: Independent section backgrounds
+
+Text and image-and-text sections SHALL each accept an optional background choice of cream, olive, brown or blue. The showcase SHALL let reviewers change each background independently using the keyboard or pointer.
+
+#### Scenario: Preserve default appearances
+
+- **WHEN** neither section receives a background choice
+- **THEN** the text section uses cream with a blue lead and the image-and-text section uses olive with a light action
+
+#### Scenario: Change one background
+
+- **WHEN** a reviewer selects a different background for one section
+- **THEN** its text and links remain readable, with light text on brown and dark body text on the other backgrounds
+- **AND** any action uses the primary treatment on cream and the light treatment on colored backgrounds
+- **AND** the other section, sample content and optional controls retain their state

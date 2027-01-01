@@ -31,4 +31,8 @@
 		background: var(--brown);
 		color: var(--white);
 	}
+
+	.light:hover {
+		box-shadow: inset 0 0 0 2px var(--white);
+	}
 </style>
