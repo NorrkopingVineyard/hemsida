@@ -1,0 +1,115 @@
+#demo {
+	max-width: 94.5rem;
+	margin-inline: auto;
+	padding-bottom: var(--space-6);
+	color: var(--brown);
+}
+
+#demo > section {
+	color: var(--ink);
+}
+
+.intro, #demo > section > :first-child, .samples {
+	margin-inline: var(--gutter);
+}
+
+.intro {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	padding-block: var(--space-3);
+	border-bottom: 1px solid var(--olive);
+}
+
+.intro h1, .intro a {
+	display: flex;
+	align-items: center;
+	gap: var(--space-1);
+	font: 800 var(--action)/1.2 var(--display);
+}
+
+.palette {
+	width: 1em;
+	height: 1em;
+	margin-inline: 1.25em 0.25em;
+	border-radius: 50%;
+	background: var(--brown);
+	box-shadow: -0.625em 0 var(--blue), -1.25em 0 var(--olive);
+}
+
+.intro a {
+	font-size: var(--small);
+}
+
+.intro a:hover {
+	text-decoration: underline;
+}
+
+#demo > section + section {
+	margin-top: var(--space-5);
+}
+
+#demo > section + section > :first-child {
+	border-top: 1px solid var(--olive);
+}
+
+.text-example {
+	padding-block: var(--space-6);
+}
+
+#byggstenar h2, dialog h2 {
+	font: 800 var(--heading)/1.2 var(--display);
+	color: var(--brown);
+}
+
+#byggstenar h2 {
+	padding-block: var(--space-4);
+}
+
+.samples {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+	gap: var(--space-3);
+}
+
+.samples > div {
+	border: 1px solid var(--olive);
+	border-radius: var(--radius-medium);
+	padding: clamp(var(--space-3), 4vw, var(--space-5));
+}
+
+.samples h3 {
+	margin-bottom: var(--space-3);
+	font: italic 500 var(--small)/1.2 var(--body);
+	color: var(--brown);
+}
+
+.on-olive {
+	background: var(--olive);
+}
+
+#mer {
+	margin-top: var(--space-2);
+}
+
+.image-example {
+	aspect-ratio: 3 / 2;
+}
+
+dialog {
+	max-width: calc(100% - var(--space-4));
+	background: var(--cream);
+	border: none;
+	border-radius: var(--radius-medium);
+	padding: var(--space-4);
+}
+
+dialog p {
+	margin-block: var(--space-3);
+}
+
+dialog::backdrop {
+	background: rgb(0 0 0 / 50%);
+}

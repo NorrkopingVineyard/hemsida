@@ -7,6 +7,13 @@ settings:
 importers:
 
   .:
+    dependencies:
+      '@fontsource-variable/gabarito':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource-variable/roboto':
+        specifier: ^6.0.1
+        version: 6.0.1
     devDependencies:
       '@sveltejs/adapter-auto':
         specifier: ^8.0.1
@@ -31,6 +38,12 @@ importers:
         version: 8.4.2
 
 packages:
+
+  '@fontsource-variable/gabarito@6.0.1':
+    resolution: {integrity: sha512-BICBIMTAUBBizikKwTy1xgTFnP96Mqk+zgAoXbum4yQh3jdReq4G0aU/r0xJWCaLB0J7MhL71LyQxdL8VtZ1hA==}
+
+  '@fontsource-variable/roboto@6.0.1':
+    resolution: {integrity: sha512-WGlSZKgDzoDUWBGtNLfuSSK3o9/cnVaMZpemDB54dbIzfTWCsD2br4nfwMK5SsiQBgwb8JolusfxA/GWCN+iIw==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -470,6 +483,10 @@ packages:
     resolution: {integrity: sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA==}
 
 snapshots:
+
+  '@fontsource-variable/gabarito@6.0.1': {}
+
+  '@fontsource-variable/roboto@6.0.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

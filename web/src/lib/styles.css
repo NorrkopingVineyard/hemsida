@@ -1,0 +1,68 @@
+@import '@fontsource-variable/gabarito';
+@import '@fontsource-variable/roboto';
+@import '@fontsource-variable/roboto/wght-italic.css';
+
+:root {
+	--cream: #fcfbf6;
+	--olive: #d9d4b1;
+	--brown: #3c362a;
+	--blue: #6e8fa3;
+	--white: #fff;
+	--ink: #030102;
+
+	--display: 'Gabarito Variable', sans-serif;
+	--body: 'Roboto Variable', sans-serif;
+	--black-weight: 900;
+	--small: 1rem;
+	--copy: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+	--action: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+	--lead: clamp(1.25rem, 0.61rem + 2.53vw, 3rem);
+	--heading: clamp(2rem, 1.63rem + 1.46vw, 3rem);
+	--hero: clamp(2rem, 0.89rem + 5.41vw, 6rem);
+
+	--space-1: 0.5rem;
+	--space-2: 1rem;
+	--space-3: 1.5rem;
+	--space-4: 2rem;
+	--space-5: 3rem;
+	--space-6: 4rem;
+	--gutter: clamp(1rem, 4vw, 1.40625rem);
+	--inset: clamp(1.5rem, 12.69vw, 10.6875rem);
+	--radius-small: 0.9375rem;
+	--radius-medium: 1.875rem;
+	--radius-large: clamp(3.6875rem, 5vw, 4.25rem);
+
+	background: var(--cream);
+	color: var(--ink);
+	font: 100%/1.4 var(--body);
+	font-synthesis: none;
+	overflow-wrap: anywhere;
+}
+
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
+body, h1, h2, h3, h4, h5, h6, p, figure {
+	margin: 0;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button {
+	border: 0;
+	padding: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 3px solid var(--brown);
+	outline-offset: 4px;
+	box-shadow: 0 0 0 4px var(--white);
+}
