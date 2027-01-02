@@ -12,13 +12,18 @@ temporary showcase so reviewers can compare each piece with Figma.
   headings, lead and body text, labels, arrow links, light and primary buttons,
   and rounded images.
 - Demonstrate those pieces in the selected single-photo hero, lead text with
-  arrow link and olive image-and-text example. Use [desktop Hem](https://www.figma.com/design/R2Mm8UOqHZQ51RitHBwYUW/?node-id=121-3)
+  arrow link and image-and-text example. Give both text compositions an
+  optional background prop and independent color controls in the showcase.
+  Use [desktop Hem](https://www.figma.com/design/R2Mm8UOqHZQ51RitHBwYUW/?node-id=121-3)
   and [mobile Hem](https://www.figma.com/design/R2Mm8UOqHZQ51RitHBwYUW/?node-id=222-496)
   on Page 2 as component references.
 - Replace the welcome screen with a small showcase using local examples.
   Keep the components independent of the route, sample copy and Sanity.
-- Defer production page composition, navigation and menu behavior, event cards,
-  social sections, footer, additional hero layouts and CMS integration.
+- Include static event cards, a Follow us section with social links and
+  image cards, values and contact cards, and a separate expandable FAQ.
+  Use the supplied Page 2 screenshots and local demo images.
+- Defer production page composition, navigation and menu behavior, the
+  email form, footer, additional hero layouts and CMS integration.
 
 ## Capabilities
 

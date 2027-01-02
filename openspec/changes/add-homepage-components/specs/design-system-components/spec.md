@@ -54,7 +54,7 @@ The hero SHALL overlay a readable heading and optional subtitle near the lower l
 
 ### Requirement: Text and image compositions
 
-The library SHALL support a blue lead with optional body and arrow link, and an olive section with a rounded photo, heading, body, optional question and light action.
+The library SHALL support a lead with optional body and arrow link, and an image-and-text section with a rounded photo, heading, body, optional question and action.
 
 #### Scenario: Responsive composition
 
@@ -66,3 +66,53 @@ The library SHALL support a blue lead with optional body and arrow link, and an 
 
 - **WHEN** the lead has no body or link and the olive section has no question or action
 - **THEN** both examples retain their supplied content without empty controls, stray arrows or gaps reserved for omitted content
+
+### Requirement: Independent section backgrounds
+
+Text and image-and-text sections SHALL each accept an optional background choice of cream, olive, brown or blue. The showcase SHALL let reviewers change each background independently using the keyboard or pointer.
+
+#### Scenario: Preserve default appearances
+
+- **WHEN** neither section receives a background choice
+- **THEN** the text section uses cream with a blue lead and the image-and-text section uses olive with a light action
+
+#### Scenario: Change one background
+
+- **WHEN** a reviewer selects a different background for one section
+- **THEN** its text and links remain readable, with light text on brown and dark body text on the other backgrounds
+- **AND** any action uses the primary treatment on cream and the light treatment on colored backgrounds
+- **AND** the other section, sample content and optional controls retain their state
+
+### Requirement: Static card collections
+
+The library SHALL provide reusable event, social image, text and icon cards
+with a static responsive layout. The showcase SHALL demonstrate these using
+local examples and independently selectable surface colors.
+
+#### Scenario: Review the desktop collections
+
+- **WHEN** a reviewer views the homepage demo at 1512 px
+- **THEN** three event cards show images, optional labels, titles, times and places
+- **AND** Follow us shows a heading, body, accessible social links and three portrait images
+- **AND** eight always-visible values and two contact cards each use a two-column grid
+
+#### Scenario: Review at mobile width
+
+- **WHEN** the viewport narrows to 402 px
+- **THEN** all four collections stack in one column in reading order with no hidden cards, scrolling controls or automatic movement
+
+#### Scenario: Omit optional content
+
+- **WHEN** event labels or the social images are omitted
+- **THEN** the remaining content and links stay visible without empty placeholders
+
+### Requirement: Frequently asked questions
+
+The library SHALL expose a separate FAQ with supplied questions, answers and
+an optional background choice.
+
+#### Scenario: Read answers independently
+
+- **WHEN** a visitor activates a question by pointer or keyboard
+- **THEN** its answer toggles without changing any other answer or the static values
+- **AND** each question has a visible keyboard focus indicator
