@@ -42,6 +42,6 @@ The implementation affects `web/`, including its root route, reusable Svelte
 components, local images and fonts. There are no Studio, API or dataset changes.
 The demo is temporary and uses the ordinary root route in a build, so any
 deployment of that build will show sample content. It does not deliver the
-editor-managed site described in the [project specification](../../../docs/project-specification.md).
-The [component inventory](../../../docs/design/component-inventory.md) remains
+editor-managed site described in the [project specification](../../../../docs/project-specification.md).
+The [component inventory](../../../../docs/design/component-inventory.md) remains
 the reference for the wider component set.
